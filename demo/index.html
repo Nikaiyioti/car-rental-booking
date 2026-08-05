@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Booking Module · ავტოგაქირავება</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="rig">
+
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark">⛽</span>
+        <div class="brand__text">
+          <span class="brand__title">ავტოგაქირავება</span>
+          <span class="brand__sub">Booking &amp; Rental Module</span>
+        </div>
+      </div>
+      <div class="plate" id="platePreview">
+        <span class="plate__flag">GE</span>
+        <span class="plate__id" id="plateIdText">BK&nbsp;·&nbsp;----</span>
+      </div>
+    </header>
+
+    <main class="grid">
+
+      <!-- ============ LEFT: CONTROL PANEL ============ -->
+      <section class="panel panel--control">
+        <h2 class="panel__title">01 / ჯავშნის ტიპი</h2>
+
+        <div class="switchboard" role="tablist" aria-label="მომხმარებლის ტიპი">
+          <span class="switchboard__highlight" id="switchHighlight" aria-hidden="true"></span>
+          <button class="switchboard__btn is-active" data-mode="individual" role="tab" aria-selected="true">
+            <span class="switchboard__icon">👤</span>
+            ინდივიდუალური
+          </button>
+          <button class="switchboard__btn" data-mode="corporate" role="tab" aria-selected="false">
+            <span class="switchboard__icon">🏢</span>
+            კორპორატიული
+          </button>
+        </div>
+
+        <div class="dial">
+          <span class="dial__label">დღეების რაოდენობა</span>
+          <div class="dial__readout" id="daysReadout">0 დღე</div>
+          <div class="dial__hint" id="rentalTypeHint">აირჩიეთ ან შეასწორეთ თარიღები</div>
+        </div>
+
+        <svg class="car-illustration" viewBox="0 0 260 130" aria-hidden="true">
+          <defs>
+            <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f4c430" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#f4c430" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="132" cy="110" rx="112" ry="6" fill="#000" opacity="0.35"/>
+          <path class="car-body" d="M28,92 C26,78 34,64 50,60 L64,58
+                   C72,44 90,34 112,33 L150,33
+                   C170,34 186,42 196,56 L206,58
+                   C222,60 233,72 235,88 L235,92 Z"
+                fill="url(#carBody)" stroke="var(--yellow)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path class="car-glass" d="M70,58 C78,46 92,39 112,38 L148,38
+                   C163,39 175,46 183,56 L181,58 Z"
+                fill="var(--asphalt)" stroke="var(--yellow)" stroke-width="1.3" opacity="0.85"/>
+          <line x1="126" y1="38.5" x2="122.5" y2="58" stroke="var(--yellow)" stroke-width="1" opacity="0.55"/>
+          <line x1="132" y1="60" x2="132" y2="90" stroke="var(--yellow)" stroke-width="1" opacity="0.2"/>
+          <line x1="28" y1="92" x2="235" y2="92" stroke="var(--yellow)" stroke-width="2.5"/>
+          <circle cx="76" cy="93" r="16" fill="var(--asphalt)" stroke="var(--yellow)" stroke-width="3"/>
+          <circle cx="76" cy="93" r="5" fill="var(--yellow)"/>
+          <circle cx="196" cy="93" r="16" fill="var(--asphalt)" stroke="var(--yellow)" stroke-width="3"/>
+          <circle cx="196" cy="93" r="5" fill="var(--yellow)"/>
+          <circle cx="231" cy="80" r="2.6" fill="var(--teal)"/>
+          <circle cx="31" cy="85" r="2.2" fill="var(--coral)"/>
+        </svg>
+
+        <p class="panel__footnote">
+          &lt; 3 დღე → <strong>ShortTermRental</strong> (+15% მოქნილობის საკომისიო)<br/>
+          ≥ 7 დღე → <strong>LongTermRental</strong> (პროგრესული ფასდაკლება)
+        </p>
+      </section>
+
+      <!-- ============ RIGHT: FORM ============ -->
+      <section class="panel panel--form">
+        <h2 class="panel__title">02 / დეტალები</h2>
+
+        <form id="bookingForm" autocomplete="off">
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">კლიენტის სრული სახელი</span>
+              <input type="text" id="fullName" placeholder="ნინო ბერიძე" required />
+            </label>
+            <label class="field">
+              <span class="field__label">ტელეფონი</span>
+              <input type="tel" id="phone" placeholder="+995 555 00 00 00" required />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">ელ. ფოსტა</span>
+              <input type="email" id="email" placeholder="nino@mail.ge" required />
+            </label>
+            <label class="field">
+              <span class="field__label sensitive">მართვის მოწმობის სერია <em>(სენსიტიური)</em></span>
+              <input type="text" id="licenseSeries" placeholder="GE-0X-XXXXXX" required />
+            </label>
+          </div>
+
+          <div class="field-row corporate-only" hidden>
+            <label class="field">
+              <span class="field__label">კომპანიის დასახელება</span>
+              <input type="text" id="companyName" placeholder="შ.პ.ს. მაგალითი" />
+            </label>
+            <label class="field">
+              <span class="field__label sensitive">კომპანიის ბალანსი <em>(სენსიტიური)</em></span>
+              <input type="number" id="companyBalance" placeholder="15000" />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">დაზღვევის პოლისის ტოკენი <em class="sensitive-inline">(სენსიტიური)</em></span>
+              <input type="text" id="insuranceToken" placeholder="INS-TKN-8891-XZ" required />
+            </label>
+            <label class="field">
+              <span class="field__label">დღიური ტარიფი (₾)</span>
+              <input type="number" id="dailyRate" value="90" min="1" required />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">დაწყების თარიღი</span>
+              <input type="date" id="startDate" required />
+            </label>
+            <label class="field">
+              <span class="field__label">დასრულების თარიღი</span>
+              <input type="date" id="endDate" required />
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn">ჯავშნის დათვლა &amp; დასტურის გენერაცია →</button>
+        </form>
+      </section>
+
+      <!-- ============ GAUGE: PRICE ============ -->
+      <section class="panel panel--gauge">
+        <h2 class="panel__title">03 / ფასდაკლების სასწორი</h2>
+
+        <div class="gauge">
+          <div class="gauge__track">
+            <div class="gauge__fill" id="gaugeFill"></div>
+            <div class="gauge__tick" style="left:0%"><span>0</span></div>
+            <div class="gauge__tick" style="left:10%"><span>3</span></div>
+            <div class="gauge__tick" style="left:23%"><span>7</span></div>
+            <div class="gauge__tick" style="left:46%"><span>14</span></div>
+            <div class="gauge__tick" style="left:100%"><span>30+</span></div>
+          </div>
+          <div class="gauge__caption">დღეების ცხრილი — surcharge ↔ discount tiers</div>
+        </div>
+
+        <div class="breakdown" id="breakdown">
+          <div class="breakdown__row">
+            <span>საბაზო ღირებულება</span>
+            <span id="bdBase">— ₾</span>
+          </div>
+          <div class="breakdown__row" id="bdAdjustRow">
+            <span id="bdAdjustLabel">კორექტირება</span>
+            <span id="bdAdjust">— ₾</span>
+          </div>
+          <div class="breakdown__row breakdown__row--final">
+            <span>ჯამური ღირებულება</span>
+            <span id="bdFinal">— ₾</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONFIRMATION PREVIEW ============ -->
+      <section class="panel panel--confirmation">
+        <h2 class="panel__title">04 / უსაფრთხო დასტური <span class="badge">დაცულია</span></h2>
+        <p class="panel__desc">
+          კლიენტი მიიღებს ზუსტად ამ ბილეთს — სენსიტიური ველები საერთოდ არ იგზავნება სერვერიდან,
+          ისე რომ ისინი ვერასდროს გამოჩნდება ბრაუზერში, ლოგებში ან ქსელურ პასუხში.
+        </p>
+
+        <div class="ticket" id="ticket">
+          <div class="ticket__main">
+            <div class="ticket__row">
+              <span class="ticket__k">ჯავშნის ID</span>
+              <span class="ticket__v ticket__v--mono" id="tkBookingId">—</span>
+            </div>
+            <div class="ticket__row">
+              <span class="ticket__k">კლიენტი</span>
+              <span class="ticket__v" id="tkClientName">—</span>
+            </div>
+            <div class="ticket__row">
+              <span class="ticket__k">კონტაქტი</span>
+              <span class="ticket__v" id="tkContact">—</span>
+            </div>
+            <div class="ticket__row" id="tkCompanyRow" hidden>
+              <span class="ticket__k">კომპანია</span>
+              <span class="ticket__v" id="tkCompany">—</span>
+            </div>
+            <div class="ticket__row">
+              <span class="ticket__k">ავტომობილი</span>
+              <span class="ticket__v ticket__v--mono" id="tkVehicle">—</span>
+            </div>
+            <div class="ticket__row">
+              <span class="ticket__k">პერიოდი</span>
+              <span class="ticket__v" id="tkPeriod">—</span>
+            </div>
+          </div>
+
+          <div class="ticket__stub">
+            <span class="ticket__stub-label">🔒 დაცული ველები</span>
+            <div class="redaction-row">
+              <span class="redaction-row__k">მართვის მოწმობა</span>
+              <span class="redaction-bar"></span>
+            </div>
+            <div class="redaction-row">
+              <span class="redaction-row__k">დაზღვევის ტოკენი</span>
+              <span class="redaction-bar"></span>
+            </div>
+            <div class="redaction-row" id="tkBalanceRow" hidden>
+              <span class="redaction-row__k">კომპანიის ბალანსი</span>
+              <span class="redaction-bar"></span>
+            </div>
+            <span class="ticket__stub-note">არასდროს ტოვებენ სერვერს</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-foot">
+      <div class="site-foot__top">
+
+        <div class="site-foot__brand">
+          <span class="site-foot__mark">⛽</span>
+          <div>
+            <span class="site-foot__title">ავტოგაქირავება</span>
+            <span class="site-foot__sub">საიმედო ავტომობილები, გამჭვირვალე პირობები</span>
+          </div>
+        </div>
+
+        <div class="site-foot__col">
+          <span class="site-foot__heading">გაქირავების პირობები</span>
+          <ul class="site-foot__list">
+            <li><span class="dot dot--teal"></span>1-2 დღე — მოქნილი, სწრაფი დაჯავშნა</li>
+            <li><span class="dot dot--teal"></span>7+ დღე — ფასდაკლება ხანგრძლივ ქირავნობაზე</li>
+            <li><span class="dot dot--teal"></span>30+ დღე — მაქსიმალური შეღავათი</li>
+          </ul>
+        </div>
+
+        <div class="site-foot__col">
+          <span class="site-foot__heading">კონფიდენციალურობა</span>
+          <ul class="site-foot__list">
+            <li><span class="dot dot--coral"></span>თქვენი მართვის მოწმობა დაცულია</li>
+            <li><span class="dot dot--coral"></span>დაზღვევის მონაცემები არ ქვეყნდება</li>
+            <li><span class="dot dot--coral"></span>კომპანიის ფინანსები კონფიდენციალურია</li>
+          </ul>
+        </div>
+
+        <div class="site-foot__col">
+          <span class="site-foot__heading">კონტაქტი</span>
+          <ul class="site-foot__list">
+            <li>📞 +995 555 00 00 00</li>
+            <li>✉️ info@avtogaqiraveba.ge</li>
+            <li>🕙 ყოველდღე, 09:00–21:00</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="site-foot__bottom">
+        <span class="site-foot__plate">
+          <span class="site-foot__plate-flag">GE</span>
+          <span class="site-foot__plate-id">BK · TBILISI</span>
+        </span>
+        <span class="site-foot__line">
+          სწრაფი, უსაფრთხო და გამჭვირვალე ავტოგაქირავება — ყოველგვარი დამალული გადასახადის გარეშე
+        </span>
+        <span class="site-foot__copy">© 2025 ავტოგაქირავება</span>
+      </div>
+    </footer>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "car-rental-booking-module",
+  "version": "1.0.0",
+  "description": "Booking & Rental module for a car rental site — IBooking/ICorporateBooking interfaces, Omit-based data protection, and a polymorphic BaseRental (ShortTermRental / LongTermRental) pricing engine.",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "demo": "npx --yes serve demo"
+  },
+  "keywords": [
+    "car-rental",
+    "booking",
+    "typescript",
+    "oop"
+  ],
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}
